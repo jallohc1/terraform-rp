@@ -21,7 +21,7 @@ resource "aws_db_instance" "rp" {
   storage_type          = "gp3"
   max_allocated_storage = 0
 
-  db_name  = "resumeportal"
+  db_name  = "portal"
   username = "portaladmin"
   password = var.db_password
 
@@ -31,9 +31,14 @@ resource "aws_db_instance" "rp" {
   publicly_accessible    = false
   multi_az               = false
 
+ 
+
+  backup_retention_period = 1
+
   storage_encrypted = true
   kms_key_id        = aws_kms_key.rds.arn
 
+  deletion_protection = false
   skip_final_snapshot = true
 
   tags = {
