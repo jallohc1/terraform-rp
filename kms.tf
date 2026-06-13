@@ -12,7 +12,7 @@ resource "aws_kms_key" "s3" {
 
   policy = jsonencode({
     Version = "2012-10-17"
-    Statement = [
+   Statement = [
       {
         Sid    = "EnableRootAndAdmin"
         Effect = "Allow"
@@ -21,8 +21,20 @@ resource "aws_kms_key" "s3" {
         }
         Action   = "kms:*"
         Resource = "*"
+      },
+      {
+        Sid    = "AllowEC2RoleUseOfKey"
+        Effect = "Allow"
+        Principal = {
+          AWS = aws_iam_role.ec2.arn
+        }
+        Action = [
+          "kms:Decrypt",
+          "kms:GenerateDataKey"
+        ]
+        Resource = "*"
       }
-    ]
+    ] 
   })
 
   tags = {
@@ -46,7 +58,7 @@ resource "aws_kms_key" "rds" {
 
   policy = jsonencode({
     Version = "2012-10-17"
-    Statement = [
+ Statement = [
       {
         Sid    = "EnableRootAndAdmin"
         Effect = "Allow"
@@ -54,6 +66,18 @@ resource "aws_kms_key" "rds" {
           AWS = "arn:aws:iam::975050154381:root"
         }
         Action   = "kms:*"
+        Resource = "*"
+      },
+      {
+        Sid    = "AllowEC2RoleUseOfKey"
+        Effect = "Allow"
+        Principal = {
+          AWS = aws_iam_role.ec2.arn
+        }
+        Action = [
+          "kms:Decrypt",
+          "kms:GenerateDataKey"
+        ]
         Resource = "*"
       }
     ]
