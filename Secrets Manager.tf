@@ -18,6 +18,10 @@ resource "aws_secretsmanager_secret_version" "db" {
     port     = 5432
     dbname   = "portal"
   })
+  
+   lifecycle {
+    ignore_changes = [secret_string]
+  }
 }
 
 #Security Group for rotation Lambda
